@@ -1,8 +1,14 @@
--- lazy.nvim plugin manager 
+-- lazy.nvim plugin manager
 local lazy = {}
 
+lazy.path = vim.fn.stdpath('data') .. '/lazy/lazy.nvim'
+lazy.opts = {
+  change_detection = { notify = false },
+  install = { colorscheme = { 'gruvbox-material' } },
+}
+
 function lazy.install(path)
-  if not vim.loop.fs_stat(path) then
+  if not vim.uv.fs_stat(path) then
     print('Installing lazy.nvim....')
     vim.fn.system({
       'git',
@@ -29,62 +35,78 @@ function lazy.setup(plugins)
   vim.g.plugins_ready = true
 end
 
-lazy.path = vim.fn.stdpath('data') .. '/lazy/lazy.nvim'
-lazy.opts = {}
-
 -- Install plugins with lazy.nvim
 lazy.setup({
-   {
-     "obsidian-nvim/obsidian.nvim",
-     version = "*", -- use latest release, remove to use latest commit
-     ---@module 'obsidian'
-     ---@type obsidian.config
-     opts = {
-       legacy_commands = false, -- this will be removed in 4.0.0
-       ui = { enable = false },
-       workspaces = {
-         {
-           name = "work",
-           path = "~/Documents/vaults/work",
-         },
-         {
-           name = "personal",
-           path = "~/Documents/vaults/personal",
-         },
-         {
-           name = "quartz",
-           path = "~/Dropbox/colemanjp.github.io/content",
-         },
-       },
-       note_id_func = function(title)
-         if title ~= nil then
-           return title
-         end
-         local suffix = ""
-         for _ = 1, 4 do
-           suffix = suffix .. string.char(math.random(65, 90))
-         end
-         return tostring(os.time()) .. "-" .. suffix
-       end,
+  {
+    "obsidian-nvim/obsidian.nvim",
+    version = "*", -- use latest release, remove to use latest commit
+    ---@module 'obsidian'
+    ---@type obsidian.config
+    opts = {
+      legacy_commands = false, -- this will be removed in 4.0.0
+      ui = { enable = false },
+      workspaces = {
+        {
+          name = "work",
+          path = "~/Documents/vaults/work",
+        },
+        {
+          name = "personal",
+          path = "~/Documents/vaults/personal",
+        },
+        {
+          name = "quartz",
+          path = "~/Dropbox/colemanjp.github.io/content",
+        },
       },
-     },
-   { 'MeanderingProgrammer/render-markdown.nvim', dependencies = { 'nvim-treesitter/nvim-treesitter', 'nvim-mini/mini.nvim' }, opts = {}, },
-   { "folke/snacks.nvim", opts = { image = { enabled = true } } },
-   {'rebelot/kanagawa.nvim'},
-   {'folke/tokyonight.nvim'},
-   {'ellisonleao/gruvbox.nvim'},
-   {'sainnhe/gruvbox-material'},
-   {'nvim-lualine/lualine.nvim', dependencies = {'nvim-tree/nvim-web-devicons'}},
-   {
-       'nvim-telescope/telescope.nvim', version = '*',
-       dependencies = {
-           'nvim-lua/plenary.nvim',
-           -- optional but recommended
-           { 'nvim-telescope/telescope-fzf-native.nvim', build = 'make' },
-       }
-   },
-   { "nvim-treesitter/nvim-treesitter", branch = "main",build = ":TSUpdate", config = function() require("nvim-treesitter").setup({}) end, },
-   {"lervag/vimtex", lazy = false, init = function() vim.g.vimtex_view_method = "zathura" vim.g.vimtex_compiler_method = "latexmk" end}
+      note_id_func = function(title)
+        if title ~= nil then
+          return title
+        end
+        local suffix = ""
+        for _ = 1, 4 do
+          suffix = suffix .. string.char(math.random(65, 90))
+        end
+        return tostring(os.time()) .. "-" .. suffix
+      end,
+    },
+  },
+  {
+    'MeanderingProgrammer/render-markdown.nvim',
+    dependencies = { 'nvim-treesitter/nvim-treesitter', 'nvim-mini/mini.nvim' },
+    opts = {},
+  },
+  { "folke/snacks.nvim", opts = { image = { enabled = true } } },
+  { 'rebelot/kanagawa.nvim' },
+  { 'folke/tokyonight.nvim' },
+  { 'ellisonleao/gruvbox.nvim' },
+  { 'sainnhe/gruvbox-material' },
+  { 'nvim-lualine/lualine.nvim', dependencies = { 'nvim-tree/nvim-web-devicons' } },
+  {
+    'nvim-telescope/telescope.nvim',
+    version = '*',
+    dependencies = {
+      'nvim-lua/plenary.nvim',
+      -- optional but recommended
+      { 'nvim-telescope/telescope-fzf-native.nvim', build = 'make' },
+    },
+  },
+  {
+    "nvim-treesitter/nvim-treesitter",
+    branch = "main",
+    build = ":TSUpdate",
+    config = function()
+      require("nvim-treesitter").setup({})
+    end,
+  },
+  {
+    "lervag/vimtex",
+    lazy = false,
+    init = function()
+      vim.g.vimtex_view_method = "zathura"
+      vim.g.vimtex_compiler_method = "latexmk"
+    end,
+  },
 })
 
 require('lualine').setup()
@@ -101,19 +123,24 @@ vim.opt.smartcase = true
 vim.opt.inccommand = "split"
 vim.opt.tabstop = 2
 vim.opt.shiftwidth = 2
-vim.opt.softtabstop=2
+vim.opt.softtabstop = 2
 vim.opt.expandtab = true
-vim.opt.spell = true
 vim.opt.termguicolors = true
 vim.opt.exrc = true
+vim.opt.secure = true -- exrc only runs autocmds/mappings/shell cmds from trusted files
 vim.opt.foldmethod = "expr"
 vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 vim.opt.foldlevelstart = 99
 vim.cmd.colorscheme('gruvbox-material')
+
 vim.api.nvim_create_autocmd("FileType", {
   pattern = { "markdown", "text", "org" },
-  callback = function() vim.opt_local.textwidth = 80 end,
+  callback = function()
+    vim.opt_local.textwidth = 80
+    vim.opt_local.spell = true
+  end,
 })
+
 -- keymaps
 vim.keymap.set('n', '<leader>D', 'a<C-R>=strftime("%Y-%m-%dT%H:%M:%S%z")<CR><Esc>', { desc = 'Append date' })
 vim.keymap.set('n', '<leader>C', 'i# vi: set textwidth=80 noundofile noswapfile nobackup nowritebackup clipboard= noshelltemp:<Esc>', { desc = 'Insert more "secure" modeline' })
