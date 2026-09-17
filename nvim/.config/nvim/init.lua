@@ -83,18 +83,11 @@ lazy.setup({
            { 'nvim-telescope/telescope-fzf-native.nvim', build = 'make' },
        }
    },
-      {'nvim-orgmode/orgmode'},
    { "nvim-treesitter/nvim-treesitter", branch = "main",build = ":TSUpdate", config = function() require("nvim-treesitter").setup({}) end, },
    {"lervag/vimtex", lazy = false, init = function() vim.g.vimtex_view_method = "zathura" vim.g.vimtex_compiler_method = "latexmk" end}
 })
 
 require('lualine').setup()
-require('orgmode').setup({
-      org_agenda_files = '~/Documents/orgfiles/**/*',
-      org_archive_location = '~/Documents/orgfiles/archives/%s_archive::',
-      org_default_notes_file = '~/Documents/orgfiles/inbox.org',
-      org_todo_keywords = {'TODO','WAITING','|','DONE'},
-})
 
 -- settings
 vim.opt.mouse = 'a'
