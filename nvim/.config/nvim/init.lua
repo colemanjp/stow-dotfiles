@@ -45,6 +45,8 @@ lazy.setup({
     opts = {
       legacy_commands = false, -- this will be removed in 4.0.0
       ui = { enable = false },
+      templates = { folder = "templates" },
+      daily_notes = { template = "daily-note.md"},
       workspaces = {
         {
           name = "work",
