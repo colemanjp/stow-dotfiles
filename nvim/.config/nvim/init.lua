@@ -83,6 +83,15 @@ lazy.setup({
   { 'folke/tokyonight.nvim' },
   { 'ellisonleao/gruvbox.nvim' },
   { 'sainnhe/gruvbox-material' },
+  {
+    "zenbones-theme/zenbones.nvim",
+    dependencies = "rktjmp/lush.nvim",
+    lazy = false,
+    priority = 1000,
+    config = function()
+      vim.g.zenbones_darken_comments = 45
+    end,
+  },
   { 'nvim-lualine/lualine.nvim', dependencies = { 'nvim-tree/nvim-web-devicons' } },
   {
     'nvim-telescope/telescope.nvim',
@@ -133,7 +142,8 @@ vim.opt.secure = true -- exrc only runs autocmds/mappings/shell cmds from truste
 vim.opt.foldmethod = "expr"
 vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 vim.opt.foldlevelstart = 99
-vim.cmd.colorscheme('gruvbox-material')
+--vim.cmd.colorscheme('gruvbox-material')
+vim.cmd.colorscheme('zenbones')
 
 vim.api.nvim_create_autocmd("FileType", {
   pattern = { "markdown", "text", "org" },
