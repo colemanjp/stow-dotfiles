@@ -155,12 +155,22 @@ vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 vim.opt.foldlevelstart = 99
 --vim.cmd.colorscheme('gruvbox-material')
 vim.cmd.colorscheme('zenbones')
-
 vim.api.nvim_create_autocmd("FileType", {
   pattern = { "markdown", "text", "org" },
   callback = function()
     vim.opt_local.textwidth = 80
     vim.opt_local.spell = true
+  end,
+})
+-- Cleaner editor to reduce risk of bleed outside Cryptomator vaults
+vim.api.nvim_create_autocmd({ "BufReadPre", "BufNewFile" }, {
+  pattern = "*/Cryptomator/*", -- Adjust to match your mount path
+  callback = function()
+    vim.opt_local.swapfile = false
+    vim.opt_local.backup = false
+    vim.opt_local.writebackup = false
+    vim.opt_local.undofile = false
+    vim.opt.shada = "" -- Prevents saving yank registers/history globally
   end,
 })
 
