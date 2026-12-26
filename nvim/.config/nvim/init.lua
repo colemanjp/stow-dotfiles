@@ -118,6 +118,17 @@ lazy.setup({
       vim.g.vimtex_compiler_method = "latexmk"
     end,
   },
+  {
+    "kevalin/mermaid.nvim",
+    dependencies = { "nvim-treesitter/nvim-treesitter" },
+    config = function()
+      require("mermaid").setup({
+        preview = {
+          renderer = "beautiful-mermaid",
+        },
+      })
+    end,
+  },
 })
 
 require('lualine').setup()
